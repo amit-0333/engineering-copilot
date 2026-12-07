@@ -19,3 +19,11 @@
 1. Doc titles carried anchor tags like `{ #background-tasks }`. Fixed with a regex in `clean_markdown`.
 2. Discussions all began with the "First Check" template checklist. Fixed by splitting the body by headings and keeping only Example Code, Description and Additional Context.
 3. Leftover `_No response_` lines and OS and version lines. Removed by the same section filter.
+
+## Phase 2 Baseline Observations
+
+- 1,732 chunks (900 docs, 832 discussions), bge-small-en-v1.5, Chroma, top-5.
+- Refusal works on out-of-scope questions (France scored about 0.45 vs about 0.8 for real questions).
+- Known issues: discussion chunks sometimes outrank docs, duplicate pages in top-5,
+  inconsistent citation format, one answer mixed claims from different discussions.
+- Problems hit: files created in a nested src/src folder, torch install was slow.

@@ -15,3 +15,16 @@ DISCUSSION_YEARS = 2  # how far back to fetch discussions
 
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
+
+# Chunking. Tokens are estimated as characters divided by 4.
+CHUNK_SIZE_TOKENS = 500
+CHUNK_OVERLAP_TOKENS = 50
+CHARS_PER_TOKEN = 4
+
+# Retrieval
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
+TOP_K = 5
+CHROMA_DIR = ROOT / "chroma_db"
+
+# LLM
+LLM_TEMPERATURE = 0.0
