@@ -83,15 +83,33 @@ def chunk_record(rec, max_chars, overlap_chars):
     return [(s, b) for s, b in pieces if len(b) >= 40]
 
 
-def build_chunks():
-    max_chars = CHUNK_SIZE_TOKENS * CHARS_PER_TOKEN
-    overlap_chars = CHUNK_OVERLAP_TOKENS * CHARS_PER_TOKEN
+def fixed_pieces(rec, max_chars, overlap_chars):
+    """Plain sliding window that ignores headings and code blocks. Used only as a comparison."""
+    text = rec["text"]
+    step = max_chars - overlap_chars
+    pieces = []
+    for start in range(0, len(text), step):
+        body = text[start:start + max_chars]
+        if len(body) >= 40:
+            pieces.append((rec["title"], body))
+        if start + max_chars >= len(text):
+            break
+    return pieces
+
+
+def build_chunks(chunk_tokens=CHUNK_SIZE_TOKENS, chunking="heading"):
+    max_chars = chunk_tokens * CHARS_PER_TOKEN
+    overlap_chars = (chunk_tokens // 10) * CHARS_PER_TOKEN
     chunks = []
     for name in ("docs.jsonl", "discussions.jsonl"):
         with open(PROCESSED_DIR / name, encoding="utf-8") as f:
             for line in f:
                 rec = json.loads(line)
-                for i, (section, body) in enumerate(chunk_record(rec, max_chars, overlap_chars)):
+                if chunking == "fixed":
+                    pieces = fixed_pieces(rec, max_chars, overlap_chars)
+                else:
+                    pieces = chunk_record(rec, max_chars, overlap_chars)
+                for i, (section, body) in enumerate(pieces):
                     header = rec["title"] if section == rec["title"] else f"{rec['title']} | {section}"
                     chunks.append({
                         "chunk_id": f"{rec['id']}#{i}",
@@ -112,5 +130,3 @@ if __name__ == "__main__":
     lengths = sorted(len(c["text"]) for c in chunks)
     print(f"Chunks: {len(chunks)}")
     print(f"Chars min {lengths[0]}, median {lengths[len(lengths) // 2]}, max {lengths[-1]}")
-    print(f"Docs chunks: {sum(c['source_type'] == 'docs' for c in chunks)}")
-    print(f"Discussion chunks: {sum(c['source_type'] == 'discussion' for c in chunks)}")

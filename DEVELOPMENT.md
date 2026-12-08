@@ -35,3 +35,16 @@
 - Outdated answer (1): model used deprecated on_event from a discussion over the lifespan docs page.
 - Partial answers (2): right page retrieved, answer incomplete. Needs hand check of judge strictness.
 - Off-topic answer (1): out-of-scope PyTorch question answered with an unrelated Pydantic summary.
+
+## Phase 4 Retrieval Experiments
+
+Retrieval only, no LLM tokens. Full table in evals/retrieval_results.md.
+
+- Winner: vector search, bge-small-en-v1.5, heading-aware chunks of 500 tokens, top-5 (the baseline).
+- Chunk size 300 and 800 gave no gain. Fixed-size chunking tied with heading-aware.
+- all-MiniLM-L6-v2 was worse (Fact Hit@5 82.4% vs 94.1%).
+- Hybrid (BM25 + vector) hurt: long code-heavy queries make keyword matching noisy.
+- Reranker (ms-marco-MiniLM-L-6) lifted Fact Hit@5 from 94.1% to 100% (1 question) but is about 40x slower (1.9s vs 48ms), so it stays an optional switch.
+- Docs-only filter raised Docs Hit@5 to 74.4% but drops discussion questions to 0%.
+- Not tested: bge-base and bge-reranker-base (download size and 8 GB RAM).
+- Caveat: only 17 docs-fact questions, so differences of one question are weak evidence.

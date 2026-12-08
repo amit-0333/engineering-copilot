@@ -35,3 +35,7 @@ PRICE_OUT_PER_M = 0.30    # dollars per million output tokens, check the Groq pr
 LLM_CALL_PAUSE_S = 2.0    # pause after each real LLM call to stay under free tier limits
 
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "llama-3.1-8b-instant")
+
+# Reranker
+RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-base")
+RERANK_CANDIDATES = 30

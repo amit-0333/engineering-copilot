@@ -1,0 +1,3224 @@
+{
+  "baseline": {
+    "config": {
+      "chunk_tokens": 500,
+      "chunking": "heading",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "vector",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.302,
+      "hit@3": 0.442,
+      "hit@5": 0.581,
+      "hit@10": 0.698,
+      "mrr": 0.41
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.765,
+      "hit@3": 0.941,
+      "hit@5": 0.941,
+      "hit@10": 1.0,
+      "mrr": 0.849
+    },
+    "median_ms": 48,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": 10
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  },
+  "bm25": {
+    "config": {
+      "chunk_tokens": 500,
+      "chunking": "heading",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "bm25",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.093,
+      "hit@3": 0.279,
+      "hit@5": 0.465,
+      "hit@10": 0.558,
+      "mrr": 0.229
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.235,
+      "hit@3": 0.471,
+      "hit@5": 0.706,
+      "hit@10": 0.765,
+      "mrr": 0.383
+    },
+    "median_ms": 22,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 10
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": null
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 5
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 5
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": null
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": null
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 5
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 6
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": null
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 4
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  },
+  "hybrid": {
+    "config": {
+      "chunk_tokens": 500,
+      "chunking": "heading",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "hybrid",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.233,
+      "hit@3": 0.442,
+      "hit@5": 0.535,
+      "hit@10": 0.674,
+      "mrr": 0.365
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.588,
+      "hit@3": 0.882,
+      "hit@5": 0.882,
+      "hit@10": 0.941,
+      "mrr": 0.723
+    },
+    "median_ms": 86,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 10
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": 10
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": null
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 8
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  },
+  "docs_only": {
+    "config": {
+      "chunk_tokens": 500,
+      "chunking": "heading",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "vector",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": "docs"
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.512,
+      "hit@3": 0.651,
+      "hit@5": 0.744,
+      "hit@10": 0.791,
+      "mrr": 0.599
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "mrr": 0.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.765,
+      "hit@3": 0.941,
+      "hit@5": 0.941,
+      "hit@10": 1.0,
+      "mrr": 0.85
+    },
+    "median_ms": 61,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 1
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": 9
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": null
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": null
+      }
+    ]
+  },
+  "hybrid_rerank": {
+    "config": {
+      "chunk_tokens": 500,
+      "chunking": "heading",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "hybrid",
+      "reranker": true,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.302,
+      "hit@3": 0.465,
+      "hit@5": 0.581,
+      "hit@10": 0.674,
+      "mrr": 0.411
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 0.905,
+      "hit@3": 0.952,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 0.938
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.765,
+      "hit@3": 0.941,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 0.848
+    },
+    "median_ms": 1899,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 9
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": 4
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 5
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 2
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  },
+  "chunk300": {
+    "config": {
+      "chunk_tokens": 300,
+      "chunking": "heading",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "vector",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.279,
+      "hit@3": 0.372,
+      "hit@5": 0.535,
+      "hit@10": 0.674,
+      "mrr": 0.37
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.706,
+      "hit@3": 0.824,
+      "hit@5": 0.941,
+      "hit@10": 0.941,
+      "mrr": 0.784
+    },
+    "median_ms": 47,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 10
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": null
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 4
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 4
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  },
+  "chunk800": {
+    "config": {
+      "chunk_tokens": 800,
+      "chunking": "heading",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "vector",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.279,
+      "hit@3": 0.512,
+      "hit@5": 0.628,
+      "hit@10": 0.698,
+      "mrr": 0.405
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.706,
+      "hit@3": 0.941,
+      "hit@5": 0.941,
+      "hit@10": 1.0,
+      "mrr": 0.81
+    },
+    "median_ms": 46,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": 9
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  },
+  "fixed500": {
+    "config": {
+      "chunk_tokens": 500,
+      "chunking": "fixed",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "mode": "vector",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.302,
+      "hit@3": 0.465,
+      "hit@5": 0.628,
+      "hit@10": 0.721,
+      "mrr": 0.424
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.765,
+      "hit@3": 0.882,
+      "hit@5": 0.941,
+      "hit@10": 1.0,
+      "mrr": 0.848
+    },
+    "median_ms": 46,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 4
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": 8
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": 6
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 4
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  },
+  "minilm": {
+    "config": {
+      "chunk_tokens": 500,
+      "chunking": "heading",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "mode": "vector",
+      "reranker": false,
+      "candidates": 30,
+      "source_filter": null
+    },
+    "docs": {
+      "n": 43,
+      "hit@1": 0.186,
+      "hit@3": 0.395,
+      "hit@5": 0.512,
+      "hit@10": 0.651,
+      "mrr": 0.32
+    },
+    "disc": {
+      "n": 21,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0
+    },
+    "fact": {
+      "n": 17,
+      "hit@1": 0.471,
+      "hit@3": 0.706,
+      "hit@5": 0.824,
+      "hit@10": 0.941,
+      "mrr": 0.619
+    },
+    "median_ms": 25,
+    "rows": [
+      {
+        "id": 1,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 2,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 3,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 4,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 5,
+        "category": "discussion-docs-link",
+        "rank": 2
+      },
+      {
+        "id": 7,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 8,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 9,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 10,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 11,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 12,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 13,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 14,
+        "category": "discussion-docs-link",
+        "rank": 7
+      },
+      {
+        "id": 15,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 16,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 17,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 18,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 19,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 20,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 21,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 22,
+        "category": "discussion-docs-link",
+        "rank": 3
+      },
+      {
+        "id": 24,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 25,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 27,
+        "category": "discussion-docs-link",
+        "rank": 6
+      },
+      {
+        "id": 29,
+        "category": "discussion-docs-link",
+        "rank": 5
+      },
+      {
+        "id": 30,
+        "category": "discussion-docs-link",
+        "rank": null
+      },
+      {
+        "id": 56,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 57,
+        "category": "docs-fact",
+        "rank": null
+      },
+      {
+        "id": 58,
+        "category": "docs-fact",
+        "rank": 6
+      },
+      {
+        "id": 59,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 60,
+        "category": "docs-fact",
+        "rank": 8
+      },
+      {
+        "id": 61,
+        "category": "docs-fact",
+        "rank": 3
+      },
+      {
+        "id": 62,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 64,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 66,
+        "category": "docs-fact",
+        "rank": 5
+      },
+      {
+        "id": 67,
+        "category": "docs-fact",
+        "rank": 5
+      },
+      {
+        "id": 68,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 69,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 70,
+        "category": "docs-fact",
+        "rank": 2
+      },
+      {
+        "id": 72,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 73,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 74,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 75,
+        "category": "docs-fact",
+        "rank": 1
+      },
+      {
+        "id": 31,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 32,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 33,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 34,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 35,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 36,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 37,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 39,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 40,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 41,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 42,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 43,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 44,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 45,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 46,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 48,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 49,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 51,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 52,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 53,
+        "category": "discussion-only",
+        "rank": 1
+      },
+      {
+        "id": 55,
+        "category": "discussion-only",
+        "rank": 1
+      }
+    ]
+  }
+}
