@@ -27,3 +27,11 @@
 - Known issues: discussion chunks sometimes outrank docs, duplicate pages in top-5,
   inconsistent citation format, one answer mixed claims from different discussions.
 - Problems hit: files created in a nested src/src folder, torch install was slow.
+
+## Phase 3 Failure Analysis (baseline, 7 problem questions of 79)
+
+- False refusals (2): correct discussion ranked 1, but model refused. Chunk likely too long or answer buried.
+- Retrieval miss (1): query-parameters page missing from top-5, crowded out by path-parameter pages.
+- Outdated answer (1): model used deprecated on_event from a discussion over the lifespan docs page.
+- Partial answers (2): right page retrieved, answer incomplete. Needs hand check of judge strictness.
+- Off-topic answer (1): out-of-scope PyTorch question answered with an unrelated Pydantic summary.

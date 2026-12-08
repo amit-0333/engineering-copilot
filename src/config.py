@@ -28,3 +28,10 @@ CHROMA_DIR = ROOT / "chroma_db"
 
 # LLM
 LLM_TEMPERATURE = 0.0
+
+# Eval settings
+PRICE_IN_PER_M = 0.075    # dollars per million input tokens, check the Groq pricing page
+PRICE_OUT_PER_M = 0.30    # dollars per million output tokens, check the Groq pricing page
+LLM_CALL_PAUSE_S = 2.0    # pause after each real LLM call to stay under free tier limits
+
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", "llama-3.1-8b-instant")
