@@ -47,3 +47,7 @@ MAX_PER_URL = 0
 DOCS_BOOST = 0.02
 MAX_PER_URL = 2
 REFUSAL_THRESHOLD = 0.72
+
+# API settings
+RATE_LIMIT_PER_MIN = 10
+LOG_DB = ROOT / "logs" / "requests.db"

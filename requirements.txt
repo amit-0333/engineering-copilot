@@ -3,3 +3,9 @@ python-dotenv
 chromadb
 sentence-transformers
 groq
+rank-bm25
+fastapi
+uvicorn
+streamlit
+httpx
+pytest

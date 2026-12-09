@@ -8,6 +8,7 @@ CODE_RE = re.compile(r"(```.*?```|`[^`\n]*`)", flags=re.DOTALL)
 
 def check_citations(answer, hits):
     """Remove citation numbers that do not exist and links that were not retrieved."""
+    answer = answer.replace("【", "[").replace("】", "]")  # some models use full-width brackets
     n = len(hits)
     allowed = {h["url"].rstrip("/") for h in hits}
     bad_markers, bad_urls, cited = set(), set(), set()

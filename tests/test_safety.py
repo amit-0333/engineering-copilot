@@ -48,3 +48,7 @@ def test_threshold_uses_raw_score_not_boosted():
 
 def test_no_hits_is_refused():
     assert should_refuse([])
+
+def test_full_width_brackets_are_normalized():
+    r = check_citations("Use X 【1】 and Y 【9】.", HITS)
+    assert r["cited"] == [1] and r["bad_markers"] == [9] and "【" not in r["text"]
