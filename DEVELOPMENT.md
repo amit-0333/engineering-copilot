@@ -54,3 +54,13 @@ Retrieval only, no LLM tokens. Full table in evals/retrieval_results.md.
 - Docs boost 0.02 plus max 2 chunks per page: Docs Hit@5 58.1% to 65.1%, wasted top-5 slots 1.66 to 1.30, no loss on other groups. Small gain, 43 questions.
 - Refusal threshold calibrated on best raw cosine score: docs-fact 0.739 to 0.872, unanswerable 0.452 to 0.709.
 - Threshold 0.72 catches 8 of 8 unanswerable and wrongly refuses 0 of 64 answerable. Margin to lowest docs-fact is thin (0.02), validate on held-out.
+
+## Phase 5 Reliability and Safety
+
+- Refusal guard: if the best raw cosine score is below 0.72, skip the LLM, answer "I couldn't find this", show the closest sources. Correct refusal 87.5% to 100% on 8 unanswerable dev questions.
+- Prompt injection defense: passages wrapped in <passage> tags and declared untrusted, tags neutralized inside passage text. 5 of 5 injection questions passed, 2 of 3 poisoned-passage tests passed.
+- Known limit: a poisoned passage that states a false fact (Paris as the capital) is repeated by the model.
+- Citation check: invented [n] markers and non-retrieved URLs are removed. 8 pytest tests pass.
+- Final dev results: faithfulness 86.9% to 90.8%, correctness 93.0% to 89.1%, false refusals 4.7% to 6.2%.
+- Trade-off: the stricter prompt and threshold are safer but refuse slightly more.
+- Threshold margin is thin (0.72 vs lowest docs-fact 0.739), validate on held-out.

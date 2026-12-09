@@ -7,12 +7,13 @@ import sys
 from datetime import datetime
 from statistics import mean
 import time
+from src.retrieval.retriever import retrieve, default_config
+from src.generation.answer import should_refuse
+from src.generation.citations import check_citations
 
 from src.config import (ROOT, TOP_K, CHUNK_SIZE_TOKENS, CHUNK_OVERLAP_TOKENS,
                         EMBEDDING_MODEL, GROQ_MODEL, JUDGE_MODEL,
                         PRICE_IN_PER_M, PRICE_OUT_PER_M)
-from src.retrieval.embeddings import embed_query
-from src.retrieval.vector_store import search
 from src.generation.prompts import build_messages, REFUSAL
 from evals.cache import cached_generate
 
@@ -36,11 +37,20 @@ Reply with JSON only: {"verdict": "faithful" or "partial" or "unfaithful", "reas
 
 
 def run_pipeline(question, k):
-    """The pipeline under test: retrieve, then generate. Later phases change this part."""
+    """The final pipeline: retrieve, refusal guard, generate, citation check."""
     start = time.time()
-    hits = search(embed_query(question), k)
+    hits = retrieve(question, default_config(), k)
     retrieval_s = time.time() - start
+    if should_refuse(hits):
+        out = {"text": REFUSAL, "prompt_tokens": 0, "completion_tokens": 0,
+               "llm_latency_s": 0, "guard": True, "citation_ok": True}
+        return hits, out, retrieval_s, True
     out, was_cached = cached_generate(build_messages(question, hits))
+    out = dict(out)  # copy, so the cached object is not changed
+    check = check_citations(out["text"], hits)
+    out["text"] = check["text"]
+    out["citation_ok"] = check["ok"] and (bool(check["cited"]) or REFUSAL.lower() in out["text"].lower())
+    out["guard"] = False
     return hits, out, retrieval_s, was_cached
 
 
@@ -78,6 +88,7 @@ def evaluate(q, k):
         "prompt_tokens": out["prompt_tokens"], "completion_tokens": out["completion_tokens"],
         "latency_s": round(retrieval_s + out.get("llm_latency_s", 0), 2),
         "cached": was_cached,
+        "citation_ok": out.get("citation_ok"), "guard": out.get("guard"),
     }
     cat = q["category"]
     if cat in ANSWERABLE:
