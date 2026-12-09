@@ -39,3 +39,11 @@ JUDGE_MODEL = os.getenv("JUDGE_MODEL", "llama-3.1-8b-instant")
 # Reranker
 RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-base")
 RERANK_CANDIDATES = 30
+
+# Retrieval tuning from phase 5, set after the experiments
+DOCS_BOOST = 0.0
+MAX_PER_URL = 0
+
+DOCS_BOOST = 0.02
+MAX_PER_URL = 2
+REFUSAL_THRESHOLD = 0.72

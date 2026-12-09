@@ -3,7 +3,8 @@ from dataclasses import dataclass
 import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
-from src.config import EMBEDDING_MODEL, CHUNK_SIZE_TOKENS, RERANKER_MODEL, RERANK_CANDIDATES
+from src.config import (EMBEDDING_MODEL, CHUNK_SIZE_TOKENS, RERANKER_MODEL, RERANK_CANDIDATES,
+                        DOCS_BOOST, MAX_PER_URL)
 from src.ingest.chunk import build_chunks
 from src.retrieval.embeddings import embed_query
 from src.retrieval import vector_store
@@ -22,6 +23,8 @@ class RetrievalConfig:
     reranker: bool = False
     candidates: int = RERANK_CANDIDATES
     source_filter: str = None          # None, docs or discussion
+    docs_boost: float = 0.0            # bonus added to docs chunk scores, 0 means off
+    max_per_url: int = 0               # max chunks from one page in the results, 0 means no limit
 
 
 def tokenize(text):
@@ -80,10 +83,33 @@ def rerank(question, hits):
     scores = _reranker.predict([(question, h["text"]) for h in hits], batch_size=8)
     order = sorted(range(len(hits)), key=lambda i: -scores[i])
     return [{**hits[i], "score": round(float(scores[i]), 4)} for i in order]
+def default_config():
+    """The configuration the app uses, taken from config.py."""
+    return RetrievalConfig(docs_boost=DOCS_BOOST, max_per_url=MAX_PER_URL)
+
+
+def apply_boost(hits, boost):
+    boosted = []
+    for h in hits:
+        bonus = boost if h["source_type"] == "docs" else 0.0
+        boosted.append({**h, "raw_score": h.get("raw_score", h["score"]),
+                        "score": round(h["score"] + bonus, 4)})
+    return sorted(boosted, key=lambda h: -h["score"])
+
+
+def limit_per_url(hits, n):
+    counts, kept = {}, []
+    for h in hits:
+        if counts.get(h["url"], 0) < n:
+            kept.append(h)
+            counts[h["url"]] = counts.get(h["url"], 0) + 1
+    return kept
+
 
 
 def retrieve(question, cfg, k=5):
-    pool = max(k, cfg.candidates) if (cfg.reranker or cfg.mode == "hybrid") else k
+    extras = cfg.docs_boost > 0 or cfg.max_per_url > 0
+    pool = max(k, cfg.candidates) if (cfg.reranker or cfg.mode == "hybrid" or extras) else k
     if cfg.mode == "vector":
         hits = vector_hits(question, cfg, pool)
     elif cfg.mode == "bm25":
@@ -92,4 +118,8 @@ def retrieve(question, cfg, k=5):
         hits = rrf([vector_hits(question, cfg, pool), bm25_hits(question, cfg, pool)])[:pool]
     if cfg.reranker:
         hits = rerank(question, hits[:cfg.candidates])
+    if cfg.docs_boost > 0:
+        hits = apply_boost(hits, cfg.docs_boost)
+    if cfg.max_per_url > 0:
+        hits = limit_per_url(hits, cfg.max_per_url)
     return hits[:k]

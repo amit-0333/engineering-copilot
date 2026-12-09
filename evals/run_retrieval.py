@@ -24,6 +24,10 @@ EXPERIMENTS = {
     "hybrid": ("Hybrid (vector + BM25)", replace(BASE, mode="hybrid")),
     "hybrid_rerank": ("Hybrid + reranker", replace(BASE, mode="hybrid", reranker=True)),
     "docs_only": ("Vector, docs only filter", replace(BASE, source_filter="docs")),
+    "boost02": ("Vector + docs boost 0.02", replace(BASE, docs_boost=0.02)),
+    "boost05": ("Vector + docs boost 0.05", replace(BASE, docs_boost=0.05)),
+    "dedupe2": ("Vector, max 2 chunks per page", replace(BASE, max_per_url=2)),
+    "boost02_dedupe2": ("Docs boost 0.02 + max 2 per page", replace(BASE, docs_boost=0.02, max_per_url=2)),
 }
 
 
@@ -43,7 +47,7 @@ def metrics(rows):
 
 
 def evaluate_config(cfg, questions):
-    docs_rows, disc_rows, times = [], [], []
+    docs_rows, disc_rows, times, dups = [], [], [], []
     for q in questions:
         cat = q["category"]
         docs_truth = {u for u in q["ground_truth_sources"] if "fastapi.tiangolo.com" in u}
@@ -56,11 +60,12 @@ def evaluate_config(cfg, questions):
         start = time.time()
         hits = retrieve(q["question"], cfg, max(KS))
         times.append(time.time() - start)
+        # how many of the top 5 slots are wasted on a page that already appeared
+        dups.append(5 - len({h["url"] for h in hits[:5]}))
         rows.append({"id": q["id"], "category": cat, "rank": first_rank(hits, truth)})
-    return {"config": asdict(cfg),
-             "docs": metrics(docs_rows),
-            "disc": metrics(disc_rows),
+    return {"config": asdict(cfg), "docs": metrics(docs_rows),
             "fact": metrics([r for r in docs_rows if r["category"] == "docs-fact"]),
+            "disc": metrics(disc_rows), "dups_top5": round(mean(dups), 2),
             "median_ms": round(median(times) * 1000), "rows": docs_rows + disc_rows}
 
 
@@ -69,9 +74,9 @@ def write_markdown(results):
         "# Retrieval Experiments", "",
         "Retrieval only, no LLM. Dev split. Fact = docs-fact questions (clean docs ground truth).",
         "Docs group = fact plus discussion questions that link a docs page (harsh, finding the discussion counts as a miss).",
-        "Disc = discussion-only questions (leaky, reference only).", "",
-        "| Experiment | Fact Hit@1 | Fact Hit@5 | Fact MRR | Docs Hit@5 | Docs MRR | Disc Hit@5 | Median ms |",
-        "|---|---|---|---|---|---|---|---|",
+        "Disc = discussion-only questions (leaky, reference only). Dups = average wasted slots in the top 5.", "",
+        "| Experiment | Fact Hit@1 | Fact Hit@5 | Fact MRR | Docs Hit@5 | Docs MRR | Disc Hit@5 | Dups | Median ms |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for key, (name, _) in EXPERIMENTS.items():
         if key not in results:
@@ -79,7 +84,8 @@ def write_markdown(results):
         r = results[key]
         f, d, s = r["fact"], r["docs"], r["disc"]
         lines.append(f"| {name} | {f['hit@1']:.1%} | {f['hit@5']:.1%} | {f['mrr']} | "
-                     f"{d['hit@5']:.1%} | {d['mrr']} | {s['hit@5']:.1%} | {r['median_ms']} |")
+                     f"{d['hit@5']:.1%} | {d['mrr']} | {s['hit@5']:.1%} | "
+                     f"{r.get('dups_top5', 'n/a')} | {r['median_ms']} |")
     (EVAL_DIR / "retrieval_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -97,19 +103,15 @@ def main():
     for key in args.exp:
         name, cfg = EXPERIMENTS[key]
         if not index_ready(cfg):
-            print(f"SKIP {key}: index not built yet, see build_index commands")
+            print(f"SKIP {key}: index not built yet")
             continue
         print(f"Running {key}: {name}")
         res = evaluate_config(cfg, questions)
         results[key] = res
-        d = res["docs"]
-        print(f"  docs n={d['n']} hit@1={d['hit@1']} hit@5={d['hit@5']} hit@10={d['hit@10']} mrr={d['mrr']} "
-              f"| disc hit@5={res['disc']['hit@5']} | {res['median_ms']} ms median")
-        f = res["fact"]
+        d, f = res["docs"], res["fact"]
+        print(f"  docs n={d['n']} hit@5={d['hit@5']} mrr={d['mrr']} | disc hit@5={res['disc']['hit@5']} "
+              f"| dups={res['dups_top5']} | {res['median_ms']} ms median")
         print(f"  docs-fact only n={f['n']} hit@1={f['hit@1']} hit@5={f['hit@5']} mrr={f['mrr']}")
-        misses = [r["id"] for r in res["rows"] if r["category"] != "discussion-only"
-                  and (r["rank"] is None or r["rank"] > 5)]
-        print(f"  docs questions not in top 5 (ids): {misses}")
         path.write_text(json.dumps(results, indent=2), encoding="utf-8")
         write_markdown(results)
     print("Saved to evals/retrieval_results.md")

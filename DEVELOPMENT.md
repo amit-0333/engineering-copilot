@@ -48,3 +48,9 @@ Retrieval only, no LLM tokens. Full table in evals/retrieval_results.md.
 - Docs-only filter raised Docs Hit@5 to 74.4% but drops discussion questions to 0%.
 - Not tested: bge-base and bge-reranker-base (download size and 8 GB RAM).
 - Caveat: only 17 docs-fact questions, so differences of one question are weak evidence.
+
+## Phase 5A Retrieval Tuning
+
+- Docs boost 0.02 plus max 2 chunks per page: Docs Hit@5 58.1% to 65.1%, wasted top-5 slots 1.66 to 1.30, no loss on other groups. Small gain, 43 questions.
+- Refusal threshold calibrated on best raw cosine score: docs-fact 0.739 to 0.872, unanswerable 0.452 to 0.709.
+- Threshold 0.72 catches 8 of 8 unanswerable and wrongly refuses 0 of 64 answerable. Margin to lowest docs-fact is thin (0.02), validate on held-out.
