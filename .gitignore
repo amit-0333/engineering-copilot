@@ -11,3 +11,5 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 logs/
+!deploy/chroma_db/
+space_build/

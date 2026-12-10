@@ -51,3 +51,8 @@ REFUSAL_THRESHOLD = 0.72
 # API settings
 RATE_LIMIT_PER_MIN = 10
 LOG_DB = ROOT / "logs" / "requests.db"
+
+CHROMA_DIR = Path(os.getenv("CHROMA_DIR", ROOT / "chroma_db"))
+RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "10"))
+DAILY_CAP = int(os.getenv("DAILY_CAP", "200"))
+LOG_DB = Path(os.getenv("LOG_DB", ROOT / "logs" / "requests.db"))

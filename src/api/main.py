@@ -8,9 +8,11 @@ from src.config import RATE_LIMIT_PER_MIN, PRICE_IN_PER_M, PRICE_OUT_PER_M
 from src.generation.answer import answer_question
 from src.generation.prompts import REFUSAL
 from src.retrieval.retriever import retrieve, default_config
+from src.config import RATE_LIMIT_PER_MIN, DAILY_CAP, PRICE_IN_PER_M, PRICE_OUT_PER_M
 
 log = logging.getLogger("copilot")
 limiter = RateLimiter(RATE_LIMIT_PER_MIN, 60)
+daily = RateLimiter(DAILY_CAP, 86400)
 
 
 @asynccontextmanager
@@ -38,6 +40,8 @@ def ask(body: AskRequest, request: Request):
     client = request.client.host if request.client else "unknown"
     if not limiter.allow(client):
         raise HTTPException(status_code=429, detail="Too many requests. Try again in a minute.")
+    if not daily.allow("global"):
+        raise HTTPException(status_code=429, detail="The demo reached its daily limit. Please try again tomorrow.")
     try:
         result = answer_question(body.question.strip())
     except (RuntimeError, SystemExit):

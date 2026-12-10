@@ -64,3 +64,8 @@ def test_request_is_logged(client, tmp_path):
     rows = con.execute("SELECT question, refused, latency_s FROM requests").fetchall()
     con.close()
     assert rows == [("How do I enable CORS?", 0, 0.5)]
+
+def test_daily_cap(client, monkeypatch):
+    monkeypatch.setattr(main, "daily", RateLimiter(1, 86400))
+    codes = [client.post("/ask", json={"question": "How do I enable CORS?"}).status_code for _ in range(2)]
+    assert codes == [200, 429]
