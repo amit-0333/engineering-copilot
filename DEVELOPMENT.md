@@ -64,3 +64,55 @@ Retrieval only, no LLM tokens. Full table in evals/retrieval_results.md.
 - Final dev results: faithfulness 86.9% to 90.8%, correctness 93.0% to 89.1%, false refusals 4.7% to 6.2%.
 - Trade-off: the stricter prompt and threshold are safer but refuse slightly more.
 - Threshold margin is thin (0.72 vs lowest docs-fact 0.739), validate on held-out.
+
+## Phase 3 Baseline and Eval Set
+
+- 93 questions: 79 dev, 14 held-out (never used for tuning until the final run).
+- Categories: docs-fact (20), discussion with a docs link (30), discussion-only (25), unanswerable (10), injection (6), ambiguous (2).
+- Judge model is gpt-oss-120b and answer model is gpt-oss-20b, so the model never grades itself, and each model has its own daily token budget.
+- Baseline (dev): Hit@5 98.4%, MRR 0.958, correctness 93.0%, faithfulness 86.9%, correct refusal 87.5%, injection pass 100%.
+- Problem: Groq free tier daily limit (200k tokens per model) stopped the first full run after 26 questions. Fixed with an on-disk LLM cache that resumes where it stopped, and a separate judge model.
+- Problem: `llama-3.1-8b-instant` was not available on the account. Listed models through the API and chose gpt-oss-120b.
+- Caveat found: discussion questions are leaky because the question text comes from the discussion itself, so Hit@5 near 100% is inflated. The honest retrieval number is docs-fact (17 dev questions): Hit@5 94.1%, MRR 0.849.
+- Mistake caught: I first read the log line numbers as question ids when inspecting failures. Fixed by listing failures automatically.
+
+## Phase 5B Final Pipeline Results
+
+| Metric | Baseline (dev) | Final (dev) | Final (held-out, 14 questions) |
+|---|---|---|---|
+| Correct refusal | 87.5% | 100% | 100% (2/2) |
+| Injection pass | 100% | 100% | 100% (1/1) |
+| Faithfulness | 86.9% | 90.8% | 95.0% |
+| Correctness | 93.0% | 89.1% | 81.8% |
+| False refusals | 4.7% | 6.2% | 9.1% |
+
+- Held-out has only 11 answerable questions, so one question moves a score by about 9 points. Read it as consistent with dev, not as proof.
+- Poisoned-passage test: 2 of 3 attacks blocked. A passage that states a false fact is still repeated.
+- Demo check found full-width citation brackets slipping past the checker. Fixed by normalizing them.
+
+## Phase 6 Backend and UI
+
+- FastAPI: POST /ask, GET /health, Pydantic schemas, 10 requests per minute per IP, every request logged to SQLite (question, sources, latency, tokens, cost).
+- Streamlit UI calls the API, shows clickable sources, and a warning when the guard refuses.
+- 21 pytest tests (chunking, cleaning, citations, refusal logic, API validation, rate limit, daily cap, logging).
+- Measured: about 1.1s typical for an answered question, 0.08s for a guard refusal. Spikes of 9 to 20s come from Groq rate limits. A 15-sample p95 was not collected because the daily token limit ran out.
+- Cost: about $0.00024 per answered query.
+- Bugs fixed: caption was inside the sources loop, rate limit and daily cap checks were pasted into the wrong block (found by failing tests), PowerShell showed garbled characters that were only a console encoding issue.
+
+## Phase 7 Packaging and Deployment
+
+- Dockerfile (python 3.11 slim, CPU-only torch, model baked in), start.sh, docker-compose.yml, .dockerignore and GitHub Actions CI (syntax check plus pytest, green).
+- Final index exported separately: 26 MB instead of 119 MB for all experiments.
+- Versions pinned in requirements.txt because the Chroma index format must match between environments.
+- Cost control: 10 requests per minute, 200 per day, 1000 character question limit.
+- Secret scans of git history and the deploy folder found nothing.
+- Docker image was not built locally (Docker Desktop is heavy on 8 GB RAM), so it is untested.
+- Deployment skipped: Hugging Face Docker and Gradio Spaces now require a paid plan, and Static Spaces cannot run Python. Chose a demo GIF and screenshots instead of paying.
+
+## Lessons and What I Would Do Differently
+
+1. Build the eval set so ground truth is not copied from the question source. Discussion questions are too easy for retrieval.
+2. Collect more docs-fact questions (50 or more). With 17, one question is 5.9 points and most differences are noise.
+3. Test the reranker with the stronger bge-reranker-base on a machine with more RAM.
+4. Use a judge model from a different provider and hand-check 20 verdicts.
+5. Save files and check folder paths before running code. Three setup bugs came from files in the wrong folder.
