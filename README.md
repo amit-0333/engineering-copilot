@@ -90,7 +90,7 @@ uvicorn src.api.main:app --port 8000
 streamlit run ui/app.py
 ```
 
-Evals: `python -m evals.run_evals`. Retrieval experiments with no LLM tokens: `python -m evals.run_retrieval`. Docker files are included but the image was not built or tested locally.
+Evals: `python -m evals.run_evals`. Retrieval experiments with no LLM tokens: `python -m evals.run_retrieval`. The Docker image (3.33 GB, CPU-only torch) was built and run locally.
 
 ## Limitations and next steps
 

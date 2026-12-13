@@ -108,6 +108,7 @@ Retrieval only, no LLM tokens. Full table in evals/retrieval_results.md.
 - Secret scans of git history and the deploy folder found nothing.
 - Docker image was not built locally (Docker Desktop is heavy on 8 GB RAM), so it is untested.
 - Deployment skipped: Hugging Face Docker and Gradio Spaces now require a paid plan, and Static Spaces cannot run Python. Chose a demo GIF and screenshots instead of paying.
+- Docker image built and run locally, 3.33 GB. The earlier note that it was untested is no longer true
 
 ## Lessons and What I Would Do Differently
 
