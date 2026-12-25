@@ -117,3 +117,17 @@ Retrieval only, no LLM tokens. Full table in evals/retrieval_results.md.
 3. Test the reranker with the stronger bge-reranker-base on a machine with more RAM.
 4. Use a judge model from a different provider and hand-check 20 verdicts.
 5. Save files and check folder paths before running code. Three setup bugs came from files in the wrong folder.
+
+
+## V2 Phase 1: setup and refactor
+
+Built:
+1. Split `answer_question` into `generate_answer` and `format_sources`.
+2. Added a LangGraph graph (retrieve, then generate) in `src/agent/`.
+3. Added 2 graph tests and 2 parity check scripts.
+
+Numbers (93 questions, cached LLM replies):
+1. Graph vs current V1 code: 93/93 same answers and sources.
+2. Graph vs saved V1 Final results: sources 93/93, guard 93/93, answers 89/93.
+
+Problem: ids 18, 29, 37, 55 differ from the saved answers. The saved text has full width brackets or removed links, so the citation cleanup probably changed after that run (not verified). Judge scores were not rerun.

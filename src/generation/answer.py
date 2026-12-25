@@ -15,27 +15,28 @@ def should_refuse(hits, threshold=REFUSAL_THRESHOLD):
     return not hits or best_raw_score(hits) < threshold
 
 
+def generate_answer(question, hits, llm=None):
+    """Guard, LLM call and citation check for passages that are already retrieved."""
+    if should_refuse(hits):
+        # Low retrieval confidence: skip the LLM and show the closest sources
+        return {"answer": REFUSAL, "refused_by_guard": True, "citation_ok": True,
+                "prompt_tokens": 0, "completion_tokens": 0}
+    out = (llm or generate)(build_messages(question, hits))
+    check = check_citations(out["text"], hits)
+    text = check["text"]
+    return {"answer": text, "refused_by_guard": False,
+            "citation_ok": check["ok"] and (bool(check["cited"]) or REFUSAL.lower() in text.lower()),
+            "prompt_tokens": out["prompt_tokens"], "completion_tokens": out["completion_tokens"]}
+
+
+def format_sources(hits):
+    return [{"n": i, "title": h["title"], "url": h["url"], "score": h.get("raw_score", h["score"]),
+             "source_type": h["source_type"]} for i, h in enumerate(hits, start=1)]
+
+
 def answer_question(question, k=TOP_K):
     start = time.time()
     hits = retrieve(question, default_config(), k)
-    guard = should_refuse(hits)
-    if guard:
-        # Low retrieval confidence: skip the LLM and show the closest sources
-        text, citation_ok, tokens_in, tokens_out = REFUSAL, True, 0, 0
-    else:
-        out = generate(build_messages(question, hits))
-        check = check_citations(out["text"], hits)
-        text = check["text"]
-        citation_ok = check["ok"] and (bool(check["cited"]) or REFUSAL.lower() in text.lower())
-        tokens_in, tokens_out = out["prompt_tokens"], out["completion_tokens"]
-    return {
-        "question": question,
-        "answer": text,
-        "refused_by_guard": guard,
-        "citation_ok": citation_ok,
-        "sources": [{"n": i, "title": h["title"], "url": h["url"], "score": h.get("raw_score", h["score"]),
-                     "source_type": h["source_type"]} for i, h in enumerate(hits, start=1)],
-        "prompt_tokens": tokens_in,
-        "completion_tokens": tokens_out,
-        "latency_s": round(time.time() - start, 2),
-    }
+    result = generate_answer(question, hits)
+    return {"question": question, **result, "sources": format_sources(hits),
+            "latency_s": round(time.time() - start, 2)}
