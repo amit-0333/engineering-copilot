@@ -6,10 +6,11 @@ class AgentState(TypedDict, total=False):
     """Shared memory of the graph. Each node reads it and returns only the keys it changes."""
     question: str
     k: int
-    route: str                 # set from Phase 2
+    route: str
+    query: str                 # rewritten search query
     hits: list                 # retrieved chunks
-    grade: str                 # set from Phase 3
-    rewrite_count: int         # set from Phase 3
+    grade: str
+    rewrite_count: int
     answer: str
     refused_by_guard: bool
     citation_ok: bool

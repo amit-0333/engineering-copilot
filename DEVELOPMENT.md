@@ -150,3 +150,20 @@ Problems:
 2. Hit the Groq daily token limit, so the held-out run was done later.
 
 Caveats: small sets with AI written questions. The effect of routing on answer quality is not measured yet.
+
+
+## V2 Phase 3: retrieval grader and query rewrite
+
+Built:
+1. Grader node, rewriter node and a loop with a cap of 2 rewrites.
+2. Give up node with the refusal sentence, eval script and 3 tests (29 total).
+
+Numbers (dev split, retrieval only):
+1. docs-fact and unanswerable (25): loop triggered 9, Hit@5 16/17 before and after, MRR 0.843 before and after.
+2. Unanswerable stopped 8/8. V1 already refused all of them.
+3. discussion-docs-link (26), docs pages only: loop triggered 0, Hit@5 12/26.
+4. Grader and rewriter tokens: 71,426 and 57,723.
+
+Result: no measured retrieval gain. The one answerable question given up (id 57) was also refused by V1.
+
+Likely cause (not verified): the grader accepts a related discussion, so the loop does not start when the docs page is missing.

@@ -1,21 +1,29 @@
 import time
 from dataclasses import replace
 from langgraph.graph import StateGraph, START, END
+from src.agent.grading import rewrite
 from src.agent.state import AgentState
 from src.config import TOP_K
-from src.generation.answer import generate_answer, format_sources
+from src.generation.answer import generate_answer, format_sources, should_refuse
 from src.generation.prompts import REFUSAL
 from src.retrieval.retriever import retrieve, default_config
 
 DECLINE = f"{REFUSAL} I can only help with questions about FastAPI."
+MAX_REWRITES = 2
 
 
 def step(node, start, **extra):
     return [{"node": node, "seconds": round(time.time() - start, 3), **extra}]
 
 
-def build_graph(llm=None, router=None):
-    """Without a router this is the V1 pipeline. With one, the question is routed first."""
+def stop_result(text):
+    return {"answer": text, "refused_by_guard": False, "citation_ok": True,
+            "prompt_tokens": 0, "completion_tokens": 0}
+
+
+def build_graph(llm=None, router=None, grader=None, rewriter=None):
+    """With no router and no grader this is the V1 pipeline."""
+    rewriter = rewriter or rewrite
 
     def router_node(state):
         start = time.time()
@@ -29,8 +37,30 @@ def build_graph(llm=None, router=None):
         cfg = default_config()
         if state.get("route") == "past_discussions_search":
             cfg = replace(cfg, source_filter="discussion")
-        hits = retrieve(state["question"], cfg, state["k"])
-        return {"hits": hits, "trace": step("retrieve", start)}
+        query = state.get("query") or state["question"]
+        hits = retrieve(query, cfg, state["k"])
+        return {"hits": hits, "trace": step("retrieve", start, query=query,
+                                            urls=[h["url"] for h in hits])}
+
+    def grader_node(state):
+        start = time.time()
+        if should_refuse(state["hits"]):
+            # The score guard already says no, so no tokens are spent
+            relevant, reason, tokens_in, tokens_out = False, "low score", 0, 0
+        else:
+            decision, tokens_in, tokens_out = grader(state["question"], state["hits"])
+            relevant, reason = decision.relevant, decision.reason
+        return {"grade": "relevant" if relevant else "not_relevant",
+                "trace": step("grader", start, relevant=relevant, reason=reason,
+                              prompt_tokens=tokens_in, completion_tokens=tokens_out)}
+
+    def rewriter_node(state):
+        start = time.time()
+        previous = state.get("query") or state["question"]
+        query, tokens_in, tokens_out = rewriter(state["question"], previous)
+        return {"query": query, "rewrite_count": state.get("rewrite_count", 0) + 1,
+                "trace": step("rewriter", start, query=query,
+                              prompt_tokens=tokens_in, completion_tokens=tokens_out)}
 
     def generate_node(state):
         start = time.time()
@@ -39,39 +69,60 @@ def build_graph(llm=None, router=None):
 
     def decline_node(state):
         start = time.time()
-        return {"hits": [], "answer": DECLINE, "refused_by_guard": False, "citation_ok": True,
-                "prompt_tokens": 0, "completion_tokens": 0, "trace": step("decline", start)}
+        return {"hits": [], **stop_result(DECLINE), "trace": step("decline", start)}
+
+    def give_up_node(state):
+        start = time.time()
+        return {**stop_result(REFUSAL), "trace": step("give_up", start)}
+
+    def after_grade(state):
+        if state["grade"] == "relevant":
+            return "generate"
+        if state.get("rewrite_count", 0) < MAX_REWRITES:
+            return "rewriter"
+        return "give_up"
 
     graph = StateGraph(AgentState)
     graph.add_node("retrieve", retrieve_node)
     graph.add_node("generate", generate_node)
+    graph.add_edge("generate", END)
+
     if router is None:
         graph.add_edge(START, "retrieve")
     else:
         graph.add_node("router", router_node)
         graph.add_node("decline", decline_node)
         graph.add_edge(START, "router")
-        # A conditional edge picks the next node from the state
         graph.add_conditional_edges("router", lambda state: state["route"], {
             "docs_question": "retrieve",
             "past_discussions_search": "retrieve",
             "out_of_scope": "decline",
         })
         graph.add_edge("decline", END)
-    graph.add_edge("retrieve", "generate")
-    graph.add_edge("generate", END)
+
+    if grader is None:
+        graph.add_edge("retrieve", "generate")
+    else:
+        graph.add_node("grader", grader_node)
+        graph.add_node("rewriter", rewriter_node)
+        graph.add_node("give_up", give_up_node)
+        graph.add_edge("retrieve", "grader")
+        graph.add_conditional_edges("grader", after_grade, ["generate", "rewriter", "give_up"])
+        graph.add_edge("rewriter", "retrieve")
+        graph.add_edge("give_up", END)
     return graph.compile()
 
 
-def run_graph(question, k=TOP_K, llm=None, router=None):
+def run_graph(question, k=TOP_K, llm=None, router=None, grader=None, rewriter=None):
     """Return the same fields as answer_question, plus route and trace."""
     start = time.time()
-    state = build_graph(llm, router).invoke({"question": question, "k": k, "trace": []})
+    graph = build_graph(llm, router, grader, rewriter)
+    state = graph.invoke({"question": question, "k": k, "trace": []})
     result = {key: state[key] for key in ["question", "answer", "refused_by_guard",
                                           "citation_ok", "trace"]}
-    # Token totals include the router call, so cost stays honest
+    # Add the router, grader and rewriter tokens so cost stays honest
     for key in ["prompt_tokens", "completion_tokens"]:
-        result[key] = state[key] + sum(s.get(key, 0) for s in state["trace"] if s["node"] == "router")
+        result[key] = state[key] + sum(s.get(key, 0) for s in state["trace"])
     result["route"] = state.get("route")
     result["sources"] = format_sources(state["hits"])
     result["latency_s"] = round(time.time() - start, 2)
