@@ -131,3 +131,22 @@ Numbers (93 questions, cached LLM replies):
 2. Graph vs saved V1 Final results: sources 93/93, guard 93/93, answers 89/93.
 
 Problem: ids 18, 29, 37, 55 differ from the saved answers. The saved text has full width brackets or removed links, so the citation cleanup probably changed after that run (not verified). Judge scores were not rerun.
+
+## V2 Phase 2: router
+
+Built:
+1. LLM router with Pydantic checked output (docs, past discussions, out of scope).
+2. Conditional edges in the graph and a polite decline for out of scope.
+3. Router question sets, eval script and 3 tests (26 total).
+
+Numbers:
+1. First prompt: 27/36 clear questions (75.0%).
+2. Fixed prompt on the same set: 34/36 (94.4%), ambiguous 6/6.
+3. Held-out set, run once: 16/18 (88.9%).
+4. About 337 tokens per routing call.
+
+Problems:
+1. The first prompt sent most past discussion questions to docs. Fixed by checking rules in order.
+2. Hit the Groq daily token limit, so the held-out run was done later.
+
+Caveats: small sets with AI written questions. The effect of routing on answer quality is not measured yet.

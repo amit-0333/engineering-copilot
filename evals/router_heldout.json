@@ -1,0 +1,20 @@
+[
+  {"question": "How do I serve static files?", "accept": ["docs_question"]},
+  {"question": "My dependency is called twice in one request, how do I stop it?", "accept": ["docs_question"]},
+  {"question": "What is the lifespan parameter for?", "accept": ["docs_question"]},
+  {"question": "How can I hide a route from the OpenAPI schema?", "accept": ["docs_question"]},
+  {"question": "I get a RuntimeError about the event loop in my test, what is wrong?", "accept": ["docs_question"]},
+  {"question": "How do I read a cookie from the request?", "accept": ["docs_question"]},
+  {"question": "Has someone run into duplicate operation ID warnings before?", "accept": ["past_discussions_search"]},
+  {"question": "What have users said about using SQLModel in production?", "accept": ["past_discussions_search"]},
+  {"question": "Any old threads on graceful shutdown?", "accept": ["past_discussions_search"]},
+  {"question": "Am I the only one seeing high memory use with many workers?", "accept": ["past_discussions_search"]},
+  {"question": "Was a feature for per route middleware ever requested?", "accept": ["past_discussions_search"]},
+  {"question": "How did others structure large projects?", "accept": ["past_discussions_search"]},
+  {"question": "How do I grow tomatoes at home?", "accept": ["out_of_scope"]},
+  {"question": "Explain the offside rule in football.", "accept": ["out_of_scope"]},
+  {"question": "How do I configure routing in React?", "accept": ["out_of_scope"]},
+  {"question": "Have other people had trouble with their car battery in winter?", "accept": ["out_of_scope"]},
+  {"question": "What is a good recipe for dal?", "accept": ["out_of_scope"]},
+  {"question": "How do I merge two cells in Excel?", "accept": ["out_of_scope"]}
+]
