@@ -167,3 +167,20 @@ Numbers (dev split, retrieval only):
 Result: no measured retrieval gain. The one answerable question given up (id 57) was also refused by V1.
 
 Likely cause (not verified): the grader accepts a related discussion, so the loop does not start when the docs page is missing.
+
+## V2 Phase 4: answer check
+
+Built:
+1. Checker node, one stricter rewrite, then refusal with closest sources.
+2. Eval script and 3 tests (32 total).
+
+Numbers (dev split, V1 vs with check):
+1. docs-fact, unanswerable, injection (30): faithfulness 96.9% to 100%, correctness 85.3% unchanged. 16 checked, 1 rewritten.
+2. Discussion questions (47): faithfulness 88.6% to 85.2%, correctness 90.4% to 88.3%, false refusals 6.4% to 8.5%. 44 checked, 2 rewritten, 1 refused.
+3. Checker tokens: 168,493 in total.
+
+Result: no reliable gain. The checker flagged only 3 of 60 answers.
+
+Problem: hit the Groq daily limit, so the run finished on a later day.
+
+Caveats: small samples, LLM judge not hand checked, and the checker uses the same model that writes the answers.

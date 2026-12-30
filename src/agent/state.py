@@ -15,6 +15,7 @@ class AgentState(TypedDict, total=False):
     refused_by_guard: bool
     citation_ok: bool
     faithfulness: str          # set from Phase 4
+    regenerated: bool
     prompt_tokens: int
     completion_tokens: int
     # operator.add means each node appends to the trace instead of replacing it
