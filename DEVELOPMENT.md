@@ -184,3 +184,17 @@ Result: no reliable gain. The checker flagged only 3 of 60 answers.
 Problem: hit the Groq daily limit, so the run finished on a later day.
 
 Caveats: small samples, LLM judge not hand checked, and the checker uses the same model that writes the answers.
+
+## V2 Phase 5 (part 1): duplicate detection
+
+Built:
+1. pandas issue collector: 300 duplicate pairs, 200 non duplicates, 2,214 searchable issues.
+2. Embedding search over older issues and an LLM check on the top 5.
+
+Numbers (dev):
+1. Original found in top 5: 178/210 (84.8%).
+2. Embeddings only, all 350 queries: best F1 0.507 at threshold 0.80.
+3. Sample of 60 duplicates and 40 non duplicates: F1 0.514 to 0.769, precision 44.0% to 90.9%, recall 61.7% to 66.7%.
+4. 187,185 tokens, run over several sittings because of the daily limit.
+
+Caveats: held-out not run yet. The sample has more duplicates than real life. Some non duplicates may be unlabelled duplicates.
