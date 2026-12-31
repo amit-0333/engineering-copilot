@@ -198,3 +198,13 @@ Numbers (dev):
 4. 187,185 tokens, run over several sittings because of the daily limit.
 
 Caveats: held-out not run yet. The sample has more duplicates than real life. Some non duplicates may be unlabelled duplicates.
+
+## V2 Phase 5 (part 2): labels and related issues
+
+Built: `triage` function returning duplicate, suggested labels and related issues. 1 test (37 total).
+
+Numbers (dev, 290 issues with real labels, top 3 labels):
+1. Similar issues: at least one right 85.5%, precision 43.8%, recall 63.7%.
+2. Always the 3 most common: 59.7%, 19.9%, 30.8%.
+
+Note: docs page pointers are not offered for pandas issues, because the indexed docs are FastAPI.
