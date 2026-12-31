@@ -217,3 +217,13 @@ Built:
 3. Command line tool and 3 tests (40 total).
 
 Result: approve, reject and resume from disk pass in tests with a fake triage. Nothing is posted to GitHub. The live demo with the real model is still to be run.
+
+## V2 Phase 8: API, UI and tracing
+
+Built:
+1. `/ask` runs through the graph and returns route and steps. Grader and checker are optional, off by default.
+2. `/triage` and `/triage/{run_id}/decision` for human approval.
+3. Streamlit tabs with a trace panel and approve or reject buttons.
+4. Node run log in `logs/node_runs.jsonl`. 42 tests.
+
+Note: no login on the approval endpoint, so use it locally only. Posting is simulated. The UI has not been tried with the real model yet.
