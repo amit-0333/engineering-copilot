@@ -208,3 +208,12 @@ Numbers (dev, 290 issues with real labels, top 3 labels):
 2. Always the 3 most common: 59.7%, 19.9%, 30.8%.
 
 Note: docs page pointers are not offered for pandas issues, because the indexed docs are FastAPI.
+
+## V2 Phase 6: human approval and resume
+
+Built:
+1. Triage graph: analyse, propose comment, approval interrupt, post (simulated) or discard.
+2. SQLite checkpointer, so a paused run can be resumed later.
+3. Command line tool and 3 tests (40 total).
+
+Result: approve, reject and resume from disk pass in tests with a fake triage. Nothing is posted to GitHub. The live demo with the real model is still to be run.
