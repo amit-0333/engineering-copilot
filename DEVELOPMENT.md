@@ -227,3 +227,9 @@ Built:
 4. Node run log in `logs/node_runs.jsonl`. 42 tests.
 
 Note: no login on the approval endpoint, so use it locally only. Posting is simulated. The UI has not been tried with the real model yet.
+
+## V2 Phase 5: held-out result
+
+Run once, sample of 60 duplicates and 40 non duplicates. Original in top 5: 45/60.
+Embeddings only: precision 38.8%, recall 51.7%, F1 0.443.
+With LLM check: precision 85.7%, recall 60.0%, F1 0.706. Tokens: 174,651.
