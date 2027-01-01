@@ -233,3 +233,7 @@ Note: no login on the approval endpoint, so use it locally only. Posting is simu
 Run once, sample of 60 duplicates and 40 non duplicates. Original in top 5: 45/60.
 Embeddings only: precision 38.8%, recall 51.7%, F1 0.443.
 With LLM check: precision 85.7%, recall 60.0%, F1 0.706. Tokens: 174,651.
+
+## V2 Phase 6: live demo
+
+Run with the real model: flagged pandas #12999 as the duplicate (checked by hand, same problem), paused for approval, resumed with approve, posted to the local log only.
