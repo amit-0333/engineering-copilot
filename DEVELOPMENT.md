@@ -237,3 +237,10 @@ With LLM check: precision 85.7%, recall 60.0%, F1 0.706. Tokens: 174,651.
 ## V2 Phase 6: live demo
 
 Run with the real model: flagged pandas #12999 as the duplicate (checked by hand, same problem), paused for approval, resumed with approve, posted to the local log only.
+
+## V2 Phase 7: V1 vs V2 findings
+
+V1 was as good or better than every V2 option on the 79 dev questions (table in `evals/results_v2_dev.md`).
+The router lowered Hit@5 from 98.4% to 95.3% because it declined 2 answerable questions (ids 7 and 21) as out of scope.
+I first blamed the past discussions filter. Removing it changed nothing, so that was wrong and it was restored.
+Latency includes free tier waits. V2 answers were not run on the held-out split.
