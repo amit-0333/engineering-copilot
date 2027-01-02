@@ -266,3 +266,15 @@ Numbers:
 4. 420 issues have no author and 2,394 (about 8%) have no labels.
 
 Caveats: label kinds (component, type, status, platform) were sorted by hand. Median days to close counts only closed issues, so recent years look faster than they are. Labels and comment counts are as of collection day.
+
+## V3 Phase 2: metrics layer
+
+Built:
+1. 10 governed metrics in src/analytics/metrics.py with date, component and type parameters.
+2. Rule based matcher. It gives up if any part of the question would be ignored. No LLM tokens.
+3. Relative dates count back from the snapshot, so "this year" means 2026.
+4. 26 new tests with hand calculated values (78 total).
+
+Real data checks: monthly bug counts for 2026 add up to the by type total (414).
+
+Caveats: time to close counts closed issues only. The component ranking includes small groups (20 closed issues or more) over all years. Matcher hit rate is not measured yet, because the example questions were used to write the rules.
