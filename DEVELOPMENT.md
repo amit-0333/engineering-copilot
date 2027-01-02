@@ -248,3 +248,21 @@ Latency includes free tier waits. V2 answers were not run on the held-out split.
 ## V2 Phase 9: docs and release
 
 Updated README, architecture, evaluation, safety and `.env.example`. Docker image rebuilt and a question answered locally. The log showed a Streamlit static file error that did not affect the request. Triage data is not in the image. No hosted demo.
+
+## V3 Phase 1: metadata database
+
+Data: pandas issues (analytics). The docs answers still cover FastAPI.
+
+Built:
+1. Collector for all pandas issues, metadata only, resumable, no LLM tokens.
+2. DuckDB tables: fact_issue, dim_user, dim_label, issue_label. Data dictionary in docs/DATA_DICTIONARY.md.
+3. Read only connection with external file access disabled.
+4. Quality checks and 10 new tests (52 total).
+
+Numbers:
+1. GitHub reported 28,853 issues, 28,850 loaded (snapshot: created before 2027-01-01 UTC).
+2. 10,657 authors, 150 labels, 59,773 issue label links.
+3. All quality checks returned 0.
+4. 420 issues have no author and 2,394 (about 8%) have no labels.
+
+Caveats: label kinds (component, type, status, platform) were sorted by hand. Median days to close counts only closed issues, so recent years look faster than they are. Labels and comment counts are as of collection day.
