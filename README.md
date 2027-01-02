@@ -2,7 +2,7 @@
 
 A RAG assistant for FastAPI questions, extended in V2 into a LangGraph agent with query routing and human approved issue triage. Every added step was measured, including the ones that did not help.
 
-![Ask tab](docs/images/v2-ask.png)
+![Demo](docs/images/v2-demo.gif)
 
 ## Versions
 
