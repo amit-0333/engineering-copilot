@@ -278,3 +278,17 @@ Built:
 Real data checks: monthly bug counts for 2026 add up to the by type total (414).
 
 Caveats: time to close counts closed issues only. The component ranking includes small groups (20 closed issues or more) over all years. Matcher hit rate is not measured yet, because the example questions were used to write the rules.
+
+## V3 Phase 3: text to SQL tool
+
+Built:
+1. The model writes SQL from the schema, data dictionary and label and state values. Governed metrics are tried first.
+2. sqlglot validator: one SELECT, allowed tables and functions, 200 row cap. Read only connection, 10 second timeout, memory limit.
+3. Up to 2 retries. Database errors that could quote row values are reduced to the error type.
+4. 55 new tests (133 total). Testing found that LIMIT 100% passed the row cap, now fixed.
+
+First run with the real model (6 questions, about 9,800 tokens): 3 correct queries, 1 correct decline, 2 wrong answers.
+1. "Who closed the most issues?" should decline. The model counted issue authors.
+2. "First time contributors" used an invented definition.
+
+Not fixed on purpose: the baseline comes first (Phase 4).

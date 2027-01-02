@@ -55,3 +55,11 @@ After generation, `check_citations` removes any `[n]` marker that does not match
 2. The proposed comment is built from issue numbers and labels, not from issue text.
 3. Router, grader, checker and triage prompts treat user and issue text as data. This is not a guarantee against injection.
 4. The approval endpoint has no authentication.
+
+## V3 SQL tool
+
+1. The SQL writing step sees the schema, data dictionary, label and state values and the question. It sees no issue titles or logins.
+2. Only one SELECT on four tables runs, with an allowed function list and a row cap.
+3. The database is opened read only with external file access disabled. This is the main guarantee, the validator is a second check.
+4. Passing these checks does not make an answer correct. A valid query can answer a different question than the one asked.
+5. No model reads query results yet.
