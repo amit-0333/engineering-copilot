@@ -79,3 +79,11 @@ tests/            21 pytest tests
 ## Deployment files
 
 `Dockerfile`, `start.sh`, `docker-compose.yml` and a GitHub Actions workflow exist. The image runs the API internally and Streamlit on port 7860, with only the final index shipped (26 MB instead of 119 MB). The image was not built locally and no public deployment exists.
+
+
+## V2 graph
+
+1. `src/agent/graph.py`: router, retrieve, grader, rewriter, generate, checker. Grader and checker are optional.
+2. `src/agent/triage_graph.py`: analyse, propose, approval interrupt, post or discard. State is saved in `logs/checkpoints.db`.
+3. `src/triage/`: collect pandas issues, embedding search, LLM duplicate check, label votes.
+4. Node runs are logged to `logs/node_runs.jsonl`.

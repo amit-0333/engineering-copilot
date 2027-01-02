@@ -244,3 +244,7 @@ V1 was as good or better than every V2 option on the 79 dev questions (table in 
 The router lowered Hit@5 from 98.4% to 95.3% because it declined 2 answerable questions (ids 7 and 21) as out of scope.
 I first blamed the past discussions filter. Removing it changed nothing, so that was wrong and it was restored.
 Latency includes free tier waits. V2 answers were not run on the held-out split.
+
+## V2 Phase 9: docs and release
+
+Updated README, architecture, evaluation, safety and `.env.example`. Docker image rebuilt and a question answered locally. The log showed a Streamlit static file error that did not affect the request. Triage data is not in the image. No hosted demo.

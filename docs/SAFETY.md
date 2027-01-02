@@ -48,3 +48,10 @@ After generation, `check_citations` removes any `[n]` marker that does not match
 - A thin refusal margin and a small calibration set (8 unanswerable questions).
 - No authentication, and the rate limiter lives in memory, which is fine for one process only.
 - Discussion answers can describe version-specific fixes that do not apply to every user.
+
+## V2 additions
+
+1. Nothing is posted to GitHub. A person must approve, and posting only writes a local log.
+2. The proposed comment is built from issue numbers and labels, not from issue text.
+3. Router, grader, checker and triage prompts treat user and issue text as data. This is not a guarantee against injection.
+4. The approval endpoint has no authentication.

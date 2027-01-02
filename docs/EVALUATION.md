@@ -78,3 +78,7 @@ python -m evals.run_evals --split heldout --name "Final, held-out split"
 ```
 
 LLM calls are cached on disk, so an interrupted run resumes where it stopped.
+
+## V2
+
+Results are in the README and in the `evals/` files: `router_heldout_results.md`, `grader_results_*.md`, `checker_results_*.md`, `results_v2_dev.md`, `triage_llm_results_heldout.md` and `label_results_dev.md`. V2 question answering was not run on the held-out split.
