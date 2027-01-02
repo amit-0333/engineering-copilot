@@ -4,6 +4,12 @@ A RAG assistant for FastAPI questions, extended in V2 into a LangGraph agent wit
 
 ![Ask tab](docs/images/v2-ask.png)
 
+## Versions
+
+1. [V1: RAG copilot](https://github.com/amit-0333/engineering-copilot/tree/v1)
+2. [V2: LangGraph agent and issue triage](https://github.com/amit-0333/engineering-copilot/tree/v2)
+3. V3: SQL analytics (planned)
+
 ## What it does
 
 1. Answers FastAPI questions from the docs and answered GitHub Discussions, with citations, and refuses when the answer is not in the data.
